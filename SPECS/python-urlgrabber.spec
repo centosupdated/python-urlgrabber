@@ -3,9 +3,10 @@
 Summary: A high-level cross-protocol url-grabber
 Name: python-urlgrabber
 Version: 3.10
-Release: 1%{?dist}
+Release: 4%{?dist}
 Source0: http://urlgrabber.baseurl.org/download/urlgrabber-%{version}.tar.gz
 Patch1: BZ-853432-single-conn-reset.patch
+Patch2: BZ-1017491-respond-to-ctrl-c.patch
 
 License: LGPLv2+
 Group: Development/Libraries
@@ -24,6 +25,7 @@ authentication, proxies and more.
 %prep
 %setup -q -n urlgrabber-%{version}
 %patch1 -p1
+%patch2 -p1
 
 %build
 python setup.py build
@@ -44,6 +46,17 @@ rm -rf $RPM_BUILD_ROOT
 %attr(0755,root,root) %{_libexecdir}/urlgrabber-ext-down
 
 %changelog
+* Tue Feb 4 2014 Valentina Mukhamedzhanova <vmukhame@redhat.com> - 3.10-4
+- Treat curl errcodes 55 and 56 as Ctrl-C.
+- Resolves: bug#1017491
+
+* Thu Jan 16 2014 Valentina Mukhamedzhanova <vmukhame@redhat.com> - 3.10-3
+- Tell curl to return immediately on ctrl-c.
+- Resolves: bug#1017491
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.10-2
+- Mass rebuild 2013-12-27
+
 * Mon Oct 21 2013 Zdenek Pavlas <zpavlas@redhat.com> - 3.10-1
 - single-conn mode: Kill the cached idle connection. BZ 853432
 
